@@ -1,0 +1,30 @@
+{
+  "name": "amazon-sponsor-blocker",
+  "version": "2.0.0",
+  "description": "High-performance, zero-flicker blocker for Amazon sponsored items, banners, brand videos, and carousel ads worldwide.",
+  "main": "background.js",
+  "scripts": {
+    "test": "node test_detector.js",
+    "package": "node scripts/package.js",
+    "build:zip": "node scripts/package.js",
+    "docs:build": "typst compile docs/manual.typ Amazon_Sponsor_Blocker_Architecture_Review_and_Guide.pdf"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/example/amazon-sponsor-blocker.git"
+  },
+  "keywords": [
+    "chrome-extension",
+    "manifest-v3",
+    "amazon",
+    "adblocker",
+    "sponsor-blocker",
+    "zero-flicker",
+    "anti-ad"
+  ],
+  "author": "Open Source Community",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

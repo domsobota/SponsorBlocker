@@ -1,0 +1,54 @@
+name: CI Test & Verification
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  verify:
+    name: Unit Tests & Package Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate Manifest JSON
+        run: |
+          node -e "
+            const fs = require('fs');
+            const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+            if (!manifest.manifest_version || manifest.manifest_version !== 3) {
+              throw new Error('Invalid manifest_version: must be 3');
+            }
+            console.log('✓ manifest.json is valid MV3');
+          "
+
+      - name: Validate Declarative Net Request Rules
+        run: |
+          node -e "
+            const fs = require('fs');
+            const rules = JSON.parse(fs.readFileSync('rules.json', 'utf8'));
+            if (!Array.isArray(rules) || rules.length === 0) {
+              throw new Error('rules.json must contain a non-empty array of rules');
+            }
+            console.log('✓ rules.json contains ' + rules.length + ' valid rules');
+          "
+
+      - name: Run Test Suite
+        run: npm test
+
+      - name: Build Web Store Distribution Archive
+        run: npm run package
+
+      - name: Upload Store Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chrome-extension-package
+          path: dist/*.zip

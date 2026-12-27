@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Amazon Sponsor Blocker - Content Styles (Declarative Zero-Flicker Protection)
+   ==========================================================================
+   Architecture Note:
+   This stylesheet is injected into the DOM at `document_start` (before HTML parsing
+   and JavaScript execution). By setting attribute-based hiding rules on `html`,
+   Amazon's layout engine collapses known ad slots during initial painting,
+   preventing Cumulative Layout Shift (CLS) and the "flash of unstyled ad" (FOUC).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Instant Declarative Hiding for Known Ad Containers
+   Targeted selectors match Amazon's static ad injection points across international
+   desktop and tablet viewport layouts.
+   -------------------------------------------------------------------------- */
+html[data-asb-enabled="true"] [data-component-type="s-ads-metrics"],
+html[data-asb-enabled="true"] .AdHolder:not([data-asb-override="true"]),
+html[data-asb-enabled="true"] [cel_widget_id*="adplacements"],
+html[data-asb-enabled="true"] [cel_widget_id*="SPONSORED_PRODUCTS"],
+html[data-asb-enabled="true"] [data-component-type="sp-sponsored-result"],
+html[data-asb-enabled="true"] [data-component-type="s-editorial-recommendations"],
+html[data-asb-enabled="true"] [cel_widget_id*="editorial-recommendations"],
+html[data-asb-enabled="true"] [data-cel-widget*="editorial-recommendations"],
+html[data-asb-enabled="true"] .s-sponsored-headline-banner,
+html[data-asb-enabled="true"] [data-component-type="s-banner-metrics"],
+html[data-asb-enabled="true"] [data-component-type="s-sponsored-brand-card"],
+html[data-asb-enabled="true"] [data-component-type="s-brand-store-banner"],
+html[data-asb-enabled="true"] .sbv-video-single-product,
+html[data-asb-enabled="true"] .s-video-badge,
+html[data-asb-enabled="true"] #sp_detail,
+html[data-asb-enabled="true"] #sp_detail2,
+html[data-asb-enabled="true"] .sp_hqp,
+html[data-asb-enabled="true"] #ape_Detail_hero-quick-promo_Desktop_iframe,
+html[data-asb-enabled="true"] #dpx-btf-hlx-sponsored-products_feature_div,
+html[data-asb-enabled="true"] .s-sponsored-product-carousel,
+html[data-asb-enabled="true"] [data-component-type="sp-detail-carousel"],
+html[data-asb-enabled="true"] div[id*="sponsoredSearchBottom"],
+html[data-asb-enabled="true"] div[id*="sponsored-products"] {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Dynamically Identified Sponsored Items (Complete Hide Mode)
+   Applied dynamically by content.js after evaluating Layer 3 (URL tokens)
+   and Layer 4 (multilingual heuristics).
+   -------------------------------------------------------------------------- */
+html[data-asb-enabled="true"] .asb-sponsored-hidden {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Ghost / Audit Mode (For Verification, QA, & Ad Transparency)
+   When ghost mode is activated via the popup UI, blocked ads remain in the DOM
+   for layout stability and inspection, but are dimmed, desaturated, bordered in red,
+   and labeled with an audit ribbon.
+   -------------------------------------------------------------------------- */
+html[data-asb-enabled="true"][data-asb-mode="dim"] .asb-sponsored-hidden,
+html[data-asb-enabled="true"][data-asb-mode="dim"] [data-component-type="s-ads-metrics"],
+html[data-asb-enabled="true"][data-asb-mode="dim"] .AdHolder,
+html[data-asb-enabled="true"][data-asb-mode="dim"] [cel_widget_id*="adplacements"],
+html[data-asb-enabled="true"][data-asb-mode="dim"] [cel_widget_id*="SPONSORED_PRODUCTS"],
+html[data-asb-enabled="true"][data-asb-mode="dim"] [data-component-type="sp-sponsored-result"],
+html[data-asb-enabled="true"][data-asb-mode="dim"] [data-component-type="s-editorial-recommendations"],
+html[data-asb-enabled="true"][data-asb-mode="dim"] [cel_widget_id*="editorial-recommendations"],
+html[data-asb-enabled="true"][data-asb-mode="dim"] [data-cel-widget*="editorial-recommendations"],
+html[data-asb-enabled="true"][data-asb-mode="dim"] .s-sponsored-headline-banner,
+html[data-asb-enabled="true"][data-asb-mode="dim"] [data-component-type="s-banner-metrics"],
+html[data-asb-enabled="true"][data-asb-mode="dim"] [data-component-type="s-sponsored-brand-card"],
+html[data-asb-enabled="true"][data-asb-mode="dim"] [data-component-type="s-brand-store-banner"],
+html[data-asb-enabled="true"][data-asb-mode="dim"] .sbv-video-single-product,
+html[data-asb-enabled="true"][data-asb-mode="dim"] #sp_detail,
+html[data-asb-enabled="true"][data-asb-mode="dim"] #sp_detail2,
+html[data-asb-enabled="true"][data-asb-mode="dim"] .sp_hqp,
+html[data-asb-enabled="true"][data-asb-mode="dim"] #ape_Detail_hero-quick-promo_Desktop_iframe,
+html[data-asb-enabled="true"][data-asb-mode="dim"] #dpx-btf-hlx-sponsored-products_feature_div,
+html[data-asb-enabled="true"][data-asb-mode="dim"] .s-sponsored-product-carousel,
+html[data-asb-enabled="true"][data-asb-mode="dim"] [data-component-type="sp-detail-carousel"] {
+  display: block !important;
+  opacity: 0.22 !important;
+  filter: grayscale(100%) !important;
+  border: 2px dashed #ef4444 !important;
+  position: relative !important;
+  pointer-events: none !important; /* Prevent accidental clicks on monetized links */
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+/* Allow interactive inspection when hovering in Ghost Mode */
+html[data-asb-enabled="true"][data-asb-mode="dim"] .asb-sponsored-hidden:hover,
+html[data-asb-enabled="true"][data-asb-mode="dim"] .AdHolder:hover {
+  opacity: 0.70 !important;
+  filter: grayscale(0%) !important;
+  pointer-events: auto !important;
+}
+
+/* Ghost mode visual badge ribbon indicator */
+html[data-asb-enabled="true"][data-asb-mode="dim"] .asb-sponsored-hidden::before,
+html[data-asb-enabled="true"][data-asb-mode="dim"] .AdHolder::before {
+  content: "SPONSORED AD (BLOCKED)";
+  display: inline-block !important;
+  background-color: #ef4444 !important;
+  color: #ffffff !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.5px !important;
+  padding: 3px 8px !important;
+  border-radius: 4px !important;
+  margin: 6px !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  z-index: 9999 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+}

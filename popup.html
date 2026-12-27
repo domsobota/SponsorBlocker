@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Sponsor Blocker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container" role="dialog" aria-label="Amazon Sponsor Blocker Settings">
+    <!-- Header: Branding & Live Extension Status -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo-shield" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#10B981" stroke="#059669"/>
+            <line x1="8" y1="8" x2="16" y2="16" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Sponsor Blocker</h1>
+          <span class="subtext">Amazon Pro Edition v2.0</span>
+        </div>
+      </div>
+      <div class="status-indicator" id="statusPill" aria-live="polite">Active</div>
+    </header>
+
+    <!-- Main Master Toggle -->
+    <section class="card toggle-card">
+      <div class="toggle-info">
+        <label for="masterToggle" class="toggle-title">Block Sponsored Items</label>
+        <span class="toggle-desc">Auto-remove ads, brand videos & carousels</span>
+      </div>
+      <label class="switch" for="masterToggle">
+        <input type="checkbox" id="masterToggle" checked aria-label="Toggle Sponsor Blocker on or off">
+        <span class="slider"></span>
+      </label>
+    </section>
+
+    <!-- Mode Selector: Hide vs Ghost/Audit Mode -->
+    <section class="card mode-card" role="radiogroup" aria-labelledby="modeSectionTitle">
+      <div class="section-title" id="modeSectionTitle">Display Mode</div>
+      <div class="mode-options">
+        <label class="mode-option" id="modeHideLabel" for="modeHide">
+          <input type="radio" name="displayMode" value="hide" id="modeHide" checked>
+          <div class="option-content">
+            <span class="option-title">Completely Hide</span>
+            <span class="option-desc">Removes ad space entirely</span>
+          </div>
+        </label>
+        <label class="mode-option" id="modeDimLabel" for="modeDim">
+          <input type="radio" name="displayMode" value="dim" id="modeDim">
+          <div class="option-content">
+            <span class="option-title">Ghost / Audit Mode</span>
+            <span class="option-desc">Dims & outlines ads in red</span>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- Metrics Grid: Page vs All-Time Statistics -->
+    <section class="metrics-grid" aria-label="Ad blocking statistics">
+      <div class="metric-card">
+        <div class="metric-value" id="pageCount" aria-live="polite">0</div>
+        <div class="metric-label">Blocked On Page</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value" id="totalCount" aria-live="polite">0</div>
+        <div class="metric-label">Total All-Time</div>
+      </div>
+    </section>
+
+    <!-- Actions Footer: Quick Actions -->
+    <footer class="footer">
+      <button class="btn btn-secondary" id="reloadTabBtn" type="button" title="Reload the current Amazon tab">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+        </svg>
+        Reload Page
+      </button>
+      <button class="btn btn-ghost" id="resetStatsBtn" type="button" title="Reset all-time statistics counter">
+        Reset Stats
+      </button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
